@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f2f4f8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:100%;
+    max-width:400px;
+    padding:20px;
+    background:white;
+    border-radius:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input{
+    padding:10px;
+    font-size:1rem;
+}
+
+button{
+    padding:10px;
+    font-size:1rem;
+    cursor:pointer;
+    background:#4facfe;
+    color:white;
+    border:none;
+}
+
+button:hover{
+    background:#3a8ee6;
+}
+
+@media (min-width:768px){
+    .container{
+        max-width:500px;
+    }
+}
+
+@media (min-width:1024px){
+    body{
+        background:linear-gradient(to right,#4facfe,#00f2fe);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Sign In</h2>
+
+<form id="loginForm">
+
+<label for="email">Email</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+
+<label for="password">Password</label>
+<input type="password" id="password" placeholder="Enter your password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+<p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+
+</div>
+
+<script>
+
+const form = document.getElementById("loginForm")
+
+form.addEventListener("submit", function(event){
+
+    event.preventDefault()   // stop page refresh
+
+    const email = document.getElementById("email").value
+    const password = document.getElementById("password").value
+
+    if(email && password){
+        alert("Sign In Successful ✅")
+    }
+    else{
+        alert("Please fill all fields ❌")
+    }
+
+})
+
+</script>
+
+</body>
+</html>

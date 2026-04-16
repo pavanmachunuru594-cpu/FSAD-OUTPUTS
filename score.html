@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ES6 Dynamic Web Demo</title>
+</head>
+<body>
+
+<h1>ES6 Dynamic Web Features</h1>
+
+<!-- ================= SCORE MANAGEMENT ================= -->
+<h2>1️⃣ Match Score Board</h2>
+
+<p>Team A Score: <span id="teamA">0</span></p>
+<p>Team B Score: <span id="teamB">0</span></p>
+
+<button onclick="updateScore('A',1)">Team A +1</button>
+<button onclick="updateScore('B',1)">Team B +1</button>
+
+<hr>
+
+<!-- ================= RECEIPT GENERATOR ================= -->
+<h2>2️⃣ Receipt Generator</h2>
+
+<input type="number" id="price" placeholder="Enter Price">
+<input type="number" id="tip" placeholder="Enter Tip">
+<button onclick="generateReceipt()">Generate Receipt</button>
+
+<p id="receiptOutput"></p>
+
+<hr>
+
+<!-- ================= DESTRUCTURING ================= -->
+<h2>3️⃣ Destructuring Example</h2>
+<button onclick="showDestructuring()">Show Data</button>
+<p id="destructureOutput"></p>
+
+<hr>
+
+<!-- ================= SPREAD & REST ================= -->
+<h2>4️⃣ Spread & Rest Operator</h2>
+<button onclick="createPartyList()">Generate Party List</button>
+<p id="partyOutput"></p>
+
+<script>
+
+/* ======================================================
+1️⃣ STATE MANAGEMENT USING let & const + DOM
+====================================================== */
+
+let teamAScore = 0
+let teamBScore = 0
+
+const updateScore = (team, points) => {
+    if(team === "A"){
+        teamAScore += points
+        document.getElementById("teamA").textContent = teamAScore
+    } else {
+        teamBScore += points
+        document.getElementById("teamB").textContent = teamBScore
+    }
+}
+
+
+
+/* ======================================================
+2️⃣ ARROW FUNCTION + TEMPLATE LITERALS
+====================================================== */
+
+const generateReceipt = () => {
+    const price = Number(document.getElementById("price").value)
+    const tip = Number(document.getElementById("tip").value)
+
+    const total = price + tip
+
+    const message = `Price: ₹${price} | Tip: ₹${tip} | Total: ₹${total}`
+
+    document.getElementById("receiptOutput").textContent = message
+}
+
+
+
+/* ======================================================
+3️⃣ OBJECT & ARRAY DESTRUCTURING
+====================================================== */
+
+const showDestructuring = () => {
+
+    const player = {
+        name: "Lokesh",
+        age: 22,
+        stats: {
+            matches: 45,
+            runs: 2100
+        }
+    }
+
+    const scores = [100, 200, 300, 400]
+
+    const { name, stats: { matches, runs } } = player
+    const [firstScore, secondScore] = scores
+
+    document.getElementById("destructureOutput").textContent =
+    `Player: ${name}, Matches: ${matches}, Runs: ${runs}, First Score: ${firstScore}, Second Score: ${secondScore}`
+}
+
+
+
+/* ======================================================
+4️⃣ SPREAD & REST OPERATORS
+====================================================== */
+
+const createPartyList = () => {
+
+    const collegeFriends = ["Arjun", "Rahul", "Sneha"]
+    const workFriends = ["Kiran", "Anitha", "Ravi"]
+
+    const partyList = ["Me", ...collegeFriends, ...workFriends]
+
+    const inviteGuests = (host, ...guests) => {
+        return `Host: ${host} | Guests: ${guests.join(", ")}`
+    }
+
+    const message = inviteGuests("Me", ...collegeFriends, ...workFriends)
+
+    document.getElementById("partyOutput").textContent =
+    `Party List: ${partyList.join(", ")} || ${message}`
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Score Board</title>
+</head>
+<body>
+
+<h2>Match Score Board</h2>
+
+<p>Team A Score: <span id="teamA">0</span></p>
+<p>Team B Score: <span id="teamB">0</span></p>
+
+<button onclick="updateScore('A', 1)">Team A +1</button>
+<button onclick="updateScore('A', -1)">Team A -1</button>
+
+<br><br>
+
+<button onclick="updateScore('B', 1)">Team B +1</button>
+<button onclick="updateScore('B', -1)">Team B -1</button>
+
+<br><br>
+
+<button onclick="resetScore()">Reset Score</button>
+
+<script>
+
+/* ===============================
+   State Management using ES6
+================================ */
+
+let teamAScore = 0
+let teamBScore = 0
+
+const updateScore = (team, points) => {
+
+    if (team === "A") {
+        teamAScore += points
+        document.getElementById("teamA").textContent = teamAScore
+    } 
+    else if (team === "B") {
+        teamBScore += points
+        document.getElementById("teamB").textContent = teamBScore
+    }
+}
+
+const resetScore = () => {
+    teamAScore = 0
+    teamBScore = 0
+
+    document.getElementById("teamA").textContent = teamAScore
+    document.getElementById("teamB").textContent = teamBScore
+}
+
+</script>
+
+</body>
+</html>
